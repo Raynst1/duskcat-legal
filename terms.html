@@ -3,58 +3,622 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>DuskCat — Terms of Use</title>
   <style>
-    :root { --bg:#111319; --card:#181c26; --gold:#e6b85c; --text:#f2ede4; --muted:#a8a298; --border:rgba(230,184,92,0.22); }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; padding:28px 16px 56px; }
-    main { max-width:740px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px 26px; }
-    h1 { color:var(--gold); margin:0 0 4px; font-size:26px; }
-    .meta { color:var(--muted); font-size:13.5px; margin-bottom:20px; }
-    p, li { color:#dcd6cc; font-size:15px; }
-    ol { padding-left:20px; }
-    li { margin-bottom:10px; }
-    a { color:var(--gold); }
-    hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
-    nav { margin-bottom:18px; font-size:13.5px; }
-    nav a { margin-right:14px; text-decoration:none; font-weight:600; }
+    :root {
+      --bg: #0f1117;
+      --bg-glow: radial-gradient(circle at top center, rgba(230,184,92,0.10), transparent 55%);
+      --card: #171b24;
+      --surface: #1e2330;
+      --gold: #e6b85c;
+      --gold-soft: rgba(230,184,92,0.14);
+      --text: #f3eee5;
+      --body: #d9d3c7;
+      --muted: #9e988d;
+      --border: rgba(230,184,92,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: var(--bg-glow);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+      padding: 24px 14px 64px;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 26px 34px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .lang-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .lang-box select {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      padding-right: 4px;
+    }
+    .lang-box select option {
+      background: #171b24;
+      color: #f3eee5;
+    }
+    h1 {
+      color: var(--gold);
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4vw, 28px);
+      letter-spacing: -0.3px;
+    }
+    h2 {
+      color: var(--gold);
+      margin: 26px 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.1px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin: 16px 0 22px;
+      font-size: 14px;
+      color: var(--body);
+    }
+    p, li {
+      color: var(--body);
+      font-size: 15px;
+      margin-top: 0;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+    a { color: var(--gold); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+    }
+    th {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(230,184,92,0.07);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (max-width: 540px) {
+      main { padding: 18px 16px 26px; border-radius: 16px; }
+      table, thead, tbody, th, td, tr { font-size: 13px; }
+    }
   </style>
+  <noscript><style>.lang-section { display: block !important; margin-bottom: 42px; padding-bottom: 24px; border-bottom: 1px solid rgba(230,184,92,0.22); }</style></noscript>
 </head>
 <body>
   <main>
-    <nav><a href="index.html">DuskCat Studio</a> <a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Use</a></nav>
-    <h1>DuskCat — Terms of Use</h1>
-    <div class="meta">Last updated: 3 December 2026 · Published by DuskCat Studio</div>
+    <div class="topbar">
+      <nav aria-label="Primary">
+        <a data-nav="home" data-href="index.html" href="index.html">DuskCat Studio</a>
+        <a data-nav="privacy" data-href="privacy.html" href="privacy.html">Privacy Policy</a>
+        <a data-nav="terms" data-href="terms.html" href="terms.html" class="active">Terms of Use</a>
+      </nav>
+      <label class="lang-box">
+        <span aria-hidden="true">&#127760;</span>
+        <select id="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+        </select>
+      </label>
+    </div>
 
-    <p>By installing or using DuskCat ("the app") you agree to these terms.</p>
-    <ol>
-      <li><strong>License.</strong> DuskCat Studio grants you a personal, non-transferable, non-exclusive license to use the app on devices you own or control, for personal, non-commercial use.</li>
-      <li><strong>Virtual items.</strong> Coins, boosters, jokers, themes, skins, and other virtual items have no real-world monetary value, cannot be exchanged for money, and are a limited license to use content in the app. Coin values and prices of in-game items may change as the game is balanced.</li>
-      <li><strong>Purchases.</strong> Purchases are made through Google Play and follow Google Play's terms and refund policy. One-time purchases (Remove Ads, DuskCat Pro) can be restored on a new device with <strong>Settings → Restore purchases</strong> while signed in with the same Google account. Consumable items (coin packs, starter pack) are used up and cannot be restored.</li>
-      <li><strong>Free Pro trial.</strong> The 24-hour DuskCat Pro trial is offered once per installation, ends automatically, and does not renew or charge you.</li>
-      <li><strong>Local data.</strong> Progress is stored only on your device. We are not responsible for progress lost by uninstalling the app, clearing its data, or losing a device. Use the backup code feature to move progress.</li>
-      <li><strong>Fair use.</strong> Do not reverse-engineer, modify, or exploit the app, or use it to break any law.</li>
-      <li><strong>Advertising.</strong> The free version contains third-party ads (Google AdMob). We are not responsible for the content of advertisers' sites.</li>
-      <li><strong>No warranty.</strong> The app is provided "as is", without warranties of any kind, to the extent permitted by law.</li>
-      <li><strong>Limitation of liability.</strong> To the extent permitted by law, our total liability is limited to the amount you paid for the app's in-app purchases in the 12 months before the claim.</li>
-      <li><strong>Changes.</strong> We may update these terms; continuing to use the app means you accept the updated version.</li>
-      <li><strong>Law.</strong> These terms are governed by the laws of Turkey, without prejudice to mandatory consumer rights where you live.</li>
-      <li><strong>Contact:</strong> <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a></li>
-    </ol>
 
-    <hr />
+    <section class="lang-section active" data-lang="en">
+      <h1>DuskCat — Terms of Use</h1>
+      <div class="meta">Effective &amp; Last Updated: 3 December 2026 · Publisher: <strong>DuskCat Studio</strong> (Turkey) · App: <em>DuskCat: Brain Puzzles</em> (<code>com.duskcat.puzzles</code>)</div>
 
-    <h1>DuskCat — Kullanım Koşulları (Türkçe özet)</h1>
-    <ol>
-      <li>Uygulama kişisel ve ticari olmayan kullanım için lisanslanır.</li>
-      <li>Altın, güçlendirici, joker, tema ve kostümlerin gerçek parasal değeri yoktur, paraya çevrilemez; değerleri oyun dengelemesiyle değişebilir.</li>
-      <li>Satın almalar Google Play üzerinden yapılır ve Google Play koşullarına tabidir. Tek seferlik ürünler (Reklamları Kaldır, DuskCat Pro) aynı Google hesabıyla "Satın alımları geri yükle" ile geri alınabilir; tüketilen ürünler (altın paketleri, başlangıç paketi) geri yüklenemez.</li>
-      <li>24 saatlik ücretsiz Pro denemesi kurulum başına bir kez verilir, kendiliğinden biter ve ücret alınmaz.</li>
-      <li>İlerleme yalnızca cihazda saklanır; uygulamayı silmek veya verilerini temizlemek ilerlemeyi kaldırır. Taşımak için yedek kodunu kullan.</li>
-      <li>Uygulamayı tersine mühendislikle değiştirmek veya kötüye kullanmak yasaktır.</li>
-      <li>Ücretsiz sürüm Google AdMob reklamları içerir.</li>
-      <li>Uygulama "olduğu gibi" sunulur. İletişim: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a></li>
-    </ol>
+      <div class="callout">
+        <strong>Please read these Terms carefully before downloading or using DuskCat.</strong> By installing, accessing, or playing DuskCat ("the App"), you agree to be legally bound by these Terms of Use ("Terms") and our <a data-nav="privacy" data-href="privacy.html" href="privacy.html">Privacy Policy</a>. If you do not agree, do not install or use the App.
+      </div>
+
+      <h2>1. Publisher &amp; Eligibility (Age 13+)</h2>
+      <p>The App is published and operated by <strong>DuskCat Studio</strong> ("we", "us", "our"), based in the Republic of Turkey. These Terms are an agreement solely between you and DuskCat Studio, not Google LLC. Google LLC is not responsible for the App or its content, except for processing payments through Google Play Billing.</p>
+      <p>The App is intended for users aged <strong>13 years or older</strong> (or <strong>16 years or older</strong> where higher digital consent age applies in the EEA/UK, unless verifiable parental consent is given). If you are under the age of legal majority in your jurisdiction (typically 18), you represent that your parent or legal guardian has reviewed and accepted these Terms and authorized any in-app purchases.</p>
+
+      <h2>2. Limited License &amp; Intellectual Property</h2>
+      <p>Subject to your compliance with these Terms, DuskCat Studio grants you a limited, personal, revocable, non-exclusive, non-transferable, non-sublicensable license to download and use the App on compatible Android devices that you own or control, solely for personal, non-commercial entertainment.</p>
+      <p>All rights, title, and interest in the App — including source code, puzzle engines, level designs, graphics, the DuskCat logo and cat emblem, themes, animations, music, sound effects, trademarks ("DuskCat", "DuskCat Studio"), and texts — belong exclusively to DuskCat Studio or its licensors. Nothing in these Terms transfers any ownership rights to you.</p>
+
+      <h2>3. Virtual Currency &amp; Virtual Items</h2>
+      <p>The App includes virtual items such as coins, hints, undos, jokers, boosters, extra tubes, shuffles, themes, skins, trophies, crowns, and offline league points ("Virtual Items").</p>
+      <ul>
+        <li><strong>No Real-World Value:</strong> Virtual Items are a limited license to use digital features inside the App. They have <strong>no real-world monetary value</strong>, do not constitute personal property, and cannot be redeemed, cashed out, sold, traded, or transferred for real money or goods.</li>
+        <li><strong>Game Balancing &amp; Adjustments:</strong> To keep the game fair and enjoyable, DuskCat Studio reserves the right to manage, rebalance, modify pricing or earn rates of, or discontinue Virtual Items, game modes, events, or features at any time, without liability to you, to the fullest extent permitted by law.</li>
+      </ul>
+
+      <h2>4. In-App Purchases, Digital Delivery &amp; Refunds</h2>
+      <ul>
+        <li><strong>Google Play Billing:</strong> All in-app purchases — including one-time non-consumable unlocks (<em>DuskCat Pro</em>, <em>DuskCat Pro Sale</em>, <em>Remove Ads</em>) and consumable bundles (<em>Coin Packs</em>, <em>Starter Pack</em>) — are processed exclusively by <strong>Google Play</strong> and are subject to the Google Play Terms of Service. Prices are displayed in your local currency by Google Play and may vary by country, taxes/VAT, exchange rates, or promotions.</li>
+        <li><strong>Immediate Digital Delivery &amp; Right of Withdrawal:</strong> Digital content and consumable Virtual Items are delivered immediately upon payment confirmation. By completing a purchase, you expressly consent to immediate performance and acknowledge that, to the maximum extent permitted by applicable consumer protection laws (including EU Directive 2011/83/EU Art. 16(m), UK Consumer Contracts Regulations, and Turkish Law No. 6502 / Distance Contracts Regulation Art. 15(ğ) regarding instantly performed electronic services and intangible goods), any statutory right of withdrawal is waived once delivery begins.</li>
+        <li><strong>Refunds &amp; Chargebacks:</strong> Because Google Play handles all billing, all refund requests must be submitted directly through Google Play in accordance with Google Play's Refund Policy. If a purchase is refunded, reversed, or charged back, DuskCat Studio reserves the right to revoke the associated Virtual Items, DuskCat Pro benefits, or ad-removal entitlements.</li>
+        <li><strong>Restoring Purchases:</strong> Non-consumable purchases (<em>DuskCat Pro</em>, <em>Remove Ads</em>) can be restored on a new or reset device signed into the same Google Play account via <strong>Settings &rarr; Restore purchases</strong>. Consumable items (<em>Coin Packs</em>, <em>Starter Pack</em>) are consumed upon use or device reset and cannot be restored.</li>
+      </ul>
+
+      <h2>5. Free 24-Hour Pro Trial &amp; Promotional Offers</h2>
+      <p>The optional 24-hour <em>DuskCat Pro</em> trial (unlocked by viewing a rewarded ad) is provided <strong>free of charge</strong> once per installation. It expires automatically after 24 hours, <strong>does not auto-renew, and never charges your payment method</strong>. Time-limited offers (such as the Starter Pack, first-purchase bonus, weekend bonus, or personal Pro discount) are subject to eligibility criteria and verified time checks, and may be changed or ended at any time.</p>
+
+      <h2>6. No Gambling — Entertainment Only</h2>
+      <p>All games, daily gifts, chests, streaks, and offline leagues in DuskCat are designed purely for casual entertainment and mental exercise. Offline leagues are simulated locally. The App does not offer real-money gambling, wagering, or prizes of monetary value.</p>
+
+      <h2>7. Local Storage, Backup Codes &amp; Data Loss Disclaimer</h2>
+      <p>DuskCat operates without developer-run game servers. Your levels, stars, coins, streaks, and unlocked cosmetics are stored <strong>locally on your device</strong> (and, if you opt into Google Play Games Saved Games when available, on Google's cloud infrastructure under Google's terms).</p>
+      <p>You are solely responsible for safeguarding your device and any backup codes created via <strong>Settings &rarr; Backup &amp; new phone</strong>. Uninstalling the App, clearing app data, resetting or losing your device, or losing a backup code will permanently erase local progress and unspent consumable coins. <strong>DuskCat Studio is not responsible or liable for any loss of progress, streaks, or consumable Virtual Items</strong> caused by device failure, OS updates, uninstallation, or user error. Backup codes do not carry paid entitlements; permanent purchases are always restored via Google Play.</p>
+
+      <h2>8. Fair Play, Anti-Cheat &amp; Prohibited Conduct</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>reverse-engineer, decompile, disassemble, modify, patch, or create derivative works of the App;</li>
+        <li>use cheats, automation bots, receipt spoofers, fake-billing tools, or exploits to obtain Virtual Items or bypass advertising or payment verification;</li>
+        <li>manipulate your device clock or date settings to exploit daily gifts, streaks, or time-limited promotions;</li>
+        <li>distribute modified APK/AAB builds or use the App in violation of any applicable law.</li>
+      </ul>
+      <p>The App uses offline cryptographic signature verification for Google Play receipts and clock-integrity checks. Tampered receipts are rejected and time-based rewards may pause if clock tampering is detected, without compensation.</p>
+
+      <h2>9. Third-Party Advertising &amp; External Links</h2>
+      <p>The free version of the App displays third-party advertisements served by <strong>Google AdMob</strong> (banners, interstitials, and optional rewarded ads). Ad availability depends on internet connectivity and ad-network supply; rewarded ads are not guaranteed to be available at all times. DuskCat Studio does not control, endorse, or guarantee third-party advertisers, products, or external websites, and is not responsible for any content, offers, or transactions on third-party sites.</p>
+
+      <h2>10. Health &amp; Photosensitivity Notice</h2>
+      <p>A very small percentage of people may experience eye strain, discomfort, or photosensitive seizures when exposed to visual patterns or screen animations. Take regular breaks, play in a well-lit environment, and stop playing immediately and consult a doctor if you experience dizziness, altered vision, eye or muscle twitching, or discomfort.</p>
+
+      <h2>11. Updates, Compatibility &amp; Discontinuation</h2>
+      <p>We may update, modify, add, or remove features, levels, or games at any time. While DuskCat works offline, we do not guarantee uninterrupted compatibility with every Android device, custom ROM, or future operating system release, and we reserve the right to discontinue support or maintenance of the App at any time.</p>
+
+      <h2>12. Disclaimer of Warranties</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APP AND ALL CONTENT AND VIRTUAL ITEMS ARE PROVIDED <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE"</strong>, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, OR UNINTERRUPTED, ERROR-FREE OPERATION.</p>
+
+      <h2>13. Limitation of Liability</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, DUSKCAT STUDIO SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROGRESS, VIRTUAL ITEMS, PROFITS, OR DEVICE DAMAGE ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE APP, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, DUSKCAT STUDIO'S TOTAL AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE APP OR THESE TERMS SHALL NOT EXCEED THE <strong>TOTAL AMOUNT YOU ACTUALLY PAID FOR IN-APP PURCHASES IN THE APP DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM</strong>, OR <strong>TEN U.S. DOLLARS (USD $10)</strong> IF YOU HAVE MADE NO PURCHASES.</p>
+      <p>Nothing in these Terms excludes or limits any liability that cannot legally be excluded or limited under mandatory applicable law (including liability for fraud, willful misconduct, gross negligence, or death or personal injury caused by negligence where required by statute).</p>
+
+      <h2>14. Indemnification</h2>
+      <p>To the extent permitted by applicable law, you agree to indemnify and hold harmless DuskCat Studio from any claims, liabilities, damages, losses, or reasonable expenses arising from your breach of these Terms, misuse of the App, or violation of any law or third-party right.</p>
+
+      <h2>15. Termination &amp; Severability</h2>
+      <p>Your license terminates automatically if you fail to comply with these Terms. Upon termination, you must stop using and uninstall the App. If any provision of these Terms is found invalid or unenforceable by a competent court, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect.</p>
+
+      <h2>16. Changes to Terms, Governing Law &amp; Dispute Resolution</h2>
+      <p>We may update these Terms from time to time by posting the revised version with a new "Last Updated" date on this page. Your continued use of the App after changes take effect constitutes your acceptance of the revised Terms.</p>
+      <p>These Terms are governed by the laws of the <strong>Republic of Turkey</strong>, without regard to conflict-of-laws rules, and <strong>without prejudice to any mandatory consumer protection rights</strong> guaranteed by the laws of your country of residence (including the EU, UK, US, and Brazil). Before starting formal legal action, you agree to contact us at <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> so we can try to resolve the issue amicably within 30 days, where permitted by law.</p>
+
+      <h2>17. Prevailing Language &amp; Contact</h2>
+      <p>Translations of these Terms into Turkish, Spanish, German, and Portuguese are provided for your convenience and clarity. To the extent permitted by mandatory local law, in the event of any conflict or ambiguity between translated versions, the <strong>English version</strong> shall prevail.</p>
+      <p><strong>Contact / Legal Notices:</strong> DuskCat Studio · Email: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> · Country: Turkey.</p>
+    </section>
+
+    <section class="lang-section" data-lang="tr" hidden>
+      <h1>DuskCat — Kullanım Koşulları</h1>
+      <div class="meta">Yürürlük ve Son Güncelleme: 3 Aralık 2026 · Yayınlayan: <strong>DuskCat Studio</strong> (Türkiye) · Uygulama: <em>DuskCat: Zeka Oyunları</em> (<code>com.duskcat.puzzles</code>)</div>
+
+      <div class="callout">
+        <strong>Lütfen DuskCat'i indirmeden veya kullanmadan önce bu koşulları dikkatlice okuyun.</strong> DuskCat'i ("Uygulama") yükleyerek, erişerek veya oynayarak bu Kullanım Koşullarını ("Koşullar") ve <a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=tr">Gizlilik Politikamızı</a> kabul etmiş sayılırsınız. Kabul etmiyorsanız Uygulamayı yüklemeyin ve kullanmayın.
+      </div>
+
+      <h2>1. Yayıncı ve Yaş Şartı (13+)</h2>
+      <p>Uygulama, Türkiye Cumhuriyeti merkezli <strong>DuskCat Studio</strong> ("biz") tarafından yayınlanmaktadır. Bu Koşullar yalnızca sizinle DuskCat Studio arasındadır; Google LLC ile değildir. Google LLC, Google Play Faturalandırma işlemleri dışında Uygulamadan veya içeriğinden sorumlu değildir.</p>
+      <p>Uygulama <strong>13 yaş ve üzeri</strong> kullanıcılara yöneliktir (AEA/Birleşik Krallık gibi dijital rıza yaşının 16 olduğu bölgelerde veli onayı olmaksızın 16+). Bulunduğunuz ülkede reşit değilseniz (genellikle 18 yaş altı), velinizin veya yasal vasinizin bu Koşulları okuyup onayladığını ve tüm uygulama içi satın alımlara izin verdiğini beyan edersiniz.</p>
+
+      <h2>2. Sınırlı Lisans ve Fikri Mülkiyet</h2>
+      <p>Bu Koşullara uymanız şartıyla DuskCat Studio, sahip olduğunuz veya kontrol ettiğiniz uyumlu Android cihazlarda yalnızca kişisel ve ticari olmayan eğlence amacıyla Uygulamayı kullanmanız için size sınırlı, kişisel, geri alınabilir, münhasır olmayan, devredilemez ve alt lisanslanamaz bir lisans verir.</p>
+      <p>Kaynak kodlar, bulmaca motorları, bölüm tasarımları, grafikler, DuskCat logosu ve kedi amblemi, temalar, animasyonlar, müzikler, ses efektleri, markalar ("DuskCat", "DuskCat Studio") ve tüm metinler üzerindeki tüm fikri ve sınai mülkiyet hakları münhasıran DuskCat Studio'ya veya lisans verenlerine aittir.</p>
+
+      <h2>3. Sanal Para Birimi ve Sanal Öğeler</h2>
+      <p>Uygulama; altın, ipucu, geri alma, joker, güçlendirici, ekstra tüp, karıştırma, tema, kostüm, kupa, taç ve çevrimdışı lig puanı gibi sanal öğeler ("Sanal Öğeler") içerir.</p>
+      <ul>
+        <li><strong>Gerçek Parasal Değeri Yoktur:</strong> Sanal Öğeler yalnızca Uygulama içindeki dijital özellikleri kullanmaya yönelik sınırlı bir lisanstır. <strong>Gerçek dünyada nakit değeri yoktur</strong>, mülkiyet hakkı doğurmaz; gerçek paraya veya başka mal/hizmetlere çevrilemez, satılamaz, takas edilemez veya devredilemez.</li>
+        <li><strong>Oyun Dengelemesi:</strong> Adil ve keyifli bir oyun deneyimi sunmak için DuskCat Studio, yürürlükteki yasaların izin verdiği ölçüde, Sanal Öğelerin fiyatlarını, kazanım oranlarını veya oyun modlarını ve etkinlikleri önceden tazminat yükümlülüğü olmaksızın güncelleme, dengeleme veya sonlandırma hakkını saklı tutar.</li>
+      </ul>
+
+      <h2>4. Uygulama İçi Satın Almalar, Anında İfa ve İadeler</h2>
+      <ul>
+        <li><strong>Google Play Faturalandırma:</strong> Tek seferlik kalıcı ürünler (<em>DuskCat Pro</em>, <em>DuskCat Pro İndirim</em>, <em>Reklamları Kaldır</em>) ve tüketilebilir paketler (<em>Altın Paketleri</em>, <em>Başlangıç Paketi</em>) dahil tüm satın almalar münhasıran <strong>Google Play</strong> üzerinden işlenir ve Google Play Hizmet Şartları'na tabidir. Fiyatlar Google Play tarafından yerel para biriminizde gösterilir; vergi/KDV, döviz kuru ve kampanyalara göre değişebilir.</li>
+        <li><strong>Anında Elektronik İfa ve Cayma Hakkı İstisnası:</strong> Dijital içerikler ve tüketilebilir Sanal Öğeler, ödeme onaylandığı anda hesabınıza/cihazınıza teslim edilir. Satın alma işlemini onaylayarak anında ifaya açıkça rıza gösterir ve <strong>6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği m. 15/ğ</strong> (elektronik ortamda anında ifa edilen hizmetler veya tüketiciye anında teslim edilen gayrimaddi mallar) ile AB 2011/83/EU Direktifi m. 16(m) dahil yürürlükteki mevzuatın izin verdiği azami ölçüde, teslimat başladığında yasal cayma hakkının sona erdiğini kabul edersiniz.</li>
+        <li><strong>İadeler ve Ters İbraz (Chargeback):</strong> Ödeme süreci Google Play tarafından yürütüldüğünden tüm iade talepleri Google Play İade Politikası uyarınca doğrudan Google Play üzerinden yapılır. İade edilen veya ters ibraz uygulanan işlemlerde DuskCat Studio ilgili Sanal Öğeleri, Pro haklarını veya reklamsız erişimi geri alma hakkını saklı tutar.</li>
+        <li><strong>Satın Alımları Geri Yükleme:</strong> Kalıcı ürünler (<em>DuskCat Pro</em>, <em>Reklamları Kaldır</em>), aynı Google hesabıyla oturum açılmış yeni veya sıfırlanmış bir cihazda <strong>Ayarlar &rarr; Satın alımları geri yükle</strong> yoluyla geri alınabilir. Tüketilebilir ürünler (<em>Altın Paketleri</em>, <em>Başlangıç Paketi</em>) kullanıldığında veya cihaz verileri silindiğinde geri yüklenemez.</li>
+      </ul>
+
+      <h2>5. Ücretsiz 24 Saatlik Pro Denemesi ve Kampanyalar</h2>
+      <p>Ödüllü reklam izleyerek açılabilen 24 saatlik isteğe bağlı <em>DuskCat Pro</em> denemesi kurulum başına bir kez <strong>tamamen ücretsiz</strong> sunulur. 24 saat sonunda kendiliğinden sona erer; <strong>otomatik yenilenmez ve kesinlikle ücret çekilmez</strong>. Süreli kampanyalar (Başlangıç Paketi, ilk alım 2× bonusu, hafta sonu bonusu, kişisel Pro indirimi) uygunluk kurallarına ve doğrulanmış saat kontrollerine tabidir; her zaman değiştirilebilir veya sonlandırılabilir.</p>
+
+      <h2>6. Kumar İçermez — Yalnızca Eğlence Amaçlıdır</h2>
+      <p>DuskCat içindeki tüm oyunlar, günlük hediyeler, sandıklar, seriler ve çevrimdışı ligler yalnızca eğlence ve zihin egzersizi amaçlıdır. Çevrimdışı ligler cihazda yerel olarak simüle edilir. Uygulama gerçek parayla kumar, bahis veya nakde çevrilebilir ödül içermez.</p>
+
+      <h2>7. Yerel Depolama, Yedek Kodları ve Veri Kaybı Sorumluluk Reddi</h2>
+      <p>DuskCat, geliştiriciye ait oyun sunucuları olmadan çalışır. Bölümleriniz, yıldızlarınız, altınlarınız, serileriniz ve açılan kozmetikleriniz <strong>yalnızca cihazınızda yerel olarak</strong> saklanır (ileride isteğe bağlı Google Play Games Kayıtlı Oyunlar etkinleştirilirse Google'ın bulut altyapısında Google koşullarıyla senkronize edilebilir).</p>
+      <p>Cihazınızı ve <strong>Ayarlar &rarr; Yedek ve yeni telefon</strong> ile oluşturduğunuz yedek kodlarını saklamak tamamen sizin sorumluluğunuzdadır. Uygulamayı kaldırmak, uygulama verilerini temizlemek, cihazı sıfırlamak veya kaybetmek yerel ilerlemeyi ve harcanmamış tüketilebilir altınları kalıcı olarak siler. <strong>Cihaz arızası, işletim sistemi güncellemesi, kaldırma veya yedek kodunun kaybedilmesinden doğan ilerleme veya sanal öğe kayıplarından DuskCat Studio sorumlu değildir.</strong> Yedek kodları satın alma makbuzu içermez; kalıcı satın alımlar daima Google Play üzerinden geri yüklenir.</p>
+
+      <h2>8. Adil Kullanım, Hile Koruması ve Yasaklı Davranışlar</h2>
+      <p>Aşağıdaki eylemleri yapmamayı kabul edersiniz:</p>
+      <ul>
+        <li>Uygulamayı tersine mühendisliğe tabi tutmak, kaynak kodunu çözmek, değiştirmek, yamamak veya türev eser oluşturmak;</li>
+        <li>Hile, otomasyon botu, sahte ödeme/makbuz aracı kullanmak veya reklam ya da ödeme doğrulamasını atlatmaya çalışmak;</li>
+        <li>Günlük hediyeleri, serileri veya süreli kampanyaları istismar etmek amacıyla cihaz saat veya tarih ayarlarını manipüle etmek;</li>
+        <li>Değiştirilmiş APK/AAB paketleri dağıtmak veya Uygulamayı yürürlükteki herhangi bir yasaya aykırı biçimde kullanmak.</li>
+      </ul>
+      <p>Uygulama, Google Play makbuzları için cihaz içi kriptografik imza doğrulaması ve saat bütünlüğü denetimi uygular. Sahte makbuzlar reddedilir; saat manipülasyonu tespit edildiğinde zamana bağlı ödüller tazminat olmaksızın duraklatılabilir.</p>
+
+      <h2>9. Üçüncü Taraf Reklamlar ve Harici Bağlantılar</h2>
+      <p>Ücretsiz sürümde <strong>Google AdMob</strong> tarafından sunulan üçüncü taraf reklamlar (banner, geçiş ve isteğe bağlı ödüllü reklamlar) gösterilir. Reklam gösterimi internet bağlantısına ve reklam ağı envanterine bağlıdır; ödüllü reklamların her an hazır olacağı garanti edilmez. DuskCat Studio üçüncü taraf reklamverenleri, ürünlerini veya harici web sitelerini kontrol etmez, onaylamaz ve bunlarla yapacağınız etkileşim veya işlemlerden sorumlu değildir.</p>
+
+      <h2>10. Sağlık ve Işığa Duyarlılık Uyarısı</h2>
+      <p>Çok küçük bir kullanıcı grubunda ekran animasyonlarına veya görsel desenlere maruz kalındığında göz yorgunluğu, baş dönmesi veya ışığa duyarlı nöbetler görülebilir. Düzenli aralar verin, iyi aydınlatılmış ortamda oynayın; baş dönmesi, görme değişikliği, göz/kas seğirmesi veya rahatsızlık hissederseniz oyunu derhal bırakıp bir hekime başvurun.</p>
+
+      <h2>11. Güncellemeler, Uyumluluk ve Hizmetin Sonlandırılması</h2>
+      <p>Uygulamadaki özellikleri, bölümleri veya oyunları dilediğimiz zaman güncelleyebilir, değiştirebilir veya kaldırabiliriz. Uygulama çevrimdışı çalışmakla birlikte, her Android cihaz, özel ROM veya gelecekteki işletim sistemi sürümleriyle kesintisiz uyumluluk garanti edilmez; desteği sonlandırma hakkımız saklıdır.</p>
+
+      <h2>12. Garanti Reddi ("OLDUĞU GİBİ")</h2>
+      <p>YÜRÜRLÜKTEKİ YASALARIN İZİN VERDİĞİ AZAMİ ÖLÇÜDE, UYGULAMA VE TÜM İÇERİK İLE SANAL ÖĞELER <strong>"OLDUĞU GİBİ"</strong> VE <strong>"MEVCUT OLDUĞU ŞEKİLDE"</strong> SUNULUR. TİCARİ ELVERİŞLİLİK, BELİRLİ BİR AMACA UYGUNLUK, İHLAL ETMEME VEYA KESİNTİSİZ/HATASIZ ÇALIŞMA DAHİL AÇIK YA DA ZIMNİ HİÇBİR GARANTİ VERİLMEZ.</p>
+
+      <h2>13. Sorumluluğun Sınırlandırılması</h2>
+      <p>YÜRÜRLÜKTEKİ YASALARIN İZİN VERDİĞİ AZAMİ ÖLÇÜDE, DUSKCAT STUDIO; UYGULAMAYI KULLANMANIZDAN VEYA KULLANAMAMANIZDAN KAYNAKLANAN DOLAYLI, ARIZİ, ÖZEL, SONUÇSAL VEYA CEZAİ ZARARLARDAN, VERİ/İLERLEME/SANAL ÖĞE KAYBINDAN, KÂR KAYBINDAN VEYA CİHAZ HASARINDAN SORUMLU TUTULAMAZ.</p>
+      <p>YÜRÜRLÜKTEKİ YASALARIN İZİN VERDİĞİ AZAMİ ÖLÇÜDE, DUSKCAT STUDIO'NUN BU KOŞULLAR VEYA UYGULAMA İLE İLGİLİ TOPLAM SORUMLULUĞU, <strong>TALEPTEN ÖNCEKİ SON 12 AY İÇİNDE UYGULAMA İÇİ SATIN ALMALAR İÇİN FİİLEN ÖDEDİĞİNİZ TOPLAM TUTARI</strong> (HİÇ ÖDEME YAPMADIYSANIZ <strong>10 ABD DOLARINI</strong>) AŞAMAZ.</p>
+      <p>Bu maddedeki hiçbir hüküm, emredici hukuk kuralları uyarınca sınırlandırılamayan sorumluluk hallerini (kast, ağır ihmal, hile veya zorunlu tüketici hakları) ortadan kaldırmaz.</p>
+
+      <h2>14. Tazminat</h2>
+      <p>Yasaların izin verdiği ölçüde, bu Koşulları ihlal etmenizden, Uygulamayı kötüye kullanmanızdan veya üçüncü taraf haklarını ihlal etmenizden doğabilecek talep, zarar ve makul masraflara karşı DuskCat Studio'yu tazmin etmeyi ve zararsız tutmayı kabul edersiniz.</p>
+
+      <h2>15. Fesih ve Bölünebilirlik</h2>
+      <p>Bu Koşullara uymamanız halinde kullanım lisansınız kendiliğinden sona erer ve Uygulamayı kullanmayı bırakıp kaldırmanız gerekir. Bu Koşulların herhangi bir hükmünün yetkili bir mahkemece geçersiz sayılması, geri kalan hükümlerin geçerliliğini etkilemez.</p>
+
+      <h2>16. Değişiklikler, Uygulanacak Hukuk ve Uyuşmazlık Çözümü</h2>
+      <p>Bu Koşulları güncelleyerek bu sayfada yeni tarihle yayınlayabiliriz; değişiklik sonrası Uygulamayı kullanmaya devam etmeniz güncel metni kabul ettiğiniz anlamına gelir. Bu Koşullar <strong>Türkiye Cumhuriyeti hukukuna</strong> tabidir; ancak bulunduğunuz ülkenin emredici tüketici koruma hükümleri (Türkiye'de 6502 sayılı Kanun kapsamında Tüketici Hakem Heyetleri/Mahkemeleri, AB, Birleşik Krallık, ABD ve Brezilya yasaları dahil) saklıdır. Resmi yasal süreç başlatmadan önce, yasaların izin verdiği ölçüde dostane çözüm için 30 gün süreyle <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> adresinden bizimle iletişime geçmeyi kabul edersiniz.</p>
+
+      <h2>17. Geçerli Dil ve İletişim</h2>
+      <p>Türkçe, İspanyolca, Almanca ve Portekizce çeviriler kolaylık ve şeffaflık amacıyla sunulmuştur. Emredici yerel yasaların izin verdiği ölçüde, çeviriler arasında yorum farkı doğması halinde <strong>İngilizce metin</strong> esas alınır.</p>
+      <p><strong>İletişim / Hukuki Bildirimler:</strong> DuskCat Studio · E-posta: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> · Ülke: Türkiye.</p>
+    </section>
+
+    <section class="lang-section" data-lang="es" hidden>
+      <h1>DuskCat — Términos de Uso</h1>
+      <div class="meta">Entrada en vigor y última actualización: 3 de diciembre de 2026 · Editor: <strong>DuskCat Studio</strong> (Turquía) · App: <em>DuskCat: Juegos de Lógica</em> (<code>com.duskcat.puzzles</code>)</div>
+
+      <div class="callout">
+        <strong>Lee atentamente estos Términos antes de descargar o usar DuskCat.</strong> Al instalar o utilizar DuskCat ("la App"), aceptas quedar vinculado legalmente por estos Términos de Uso y nuestra <a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=es">Política de Privacidad</a>. Si no estás de acuerdo, no instales ni uses la App.
+      </div>
+
+      <h2>1. Editor y requisito de edad (13+)</h2>
+      <p>La App es publicada por <strong>DuskCat Studio</strong> ("nosotros"), con sede en Turquía. Estos Términos son únicamente entre tú y DuskCat Studio, no con Google LLC. Google LLC no es responsable de la App ni de su contenido, salvo el procesamiento de pagos mediante Google Play Billing.</p>
+      <p>La App está dirigida a mayores de <strong>13 años</strong> (o <strong>16 años</strong> donde lo exija la normativa del EEE/Reino Unido sin consentimiento parental). Si eres menor de edad, declaras que tu padre, madre o tutor legal ha revisado y aceptado estos Términos y autorizado cualquier compra.</p>
+
+      <h2>2. Licencia limitada y propiedad intelectual</h2>
+      <p>DuskCat Studio te concede una licencia personal, revocable, no exclusiva, intransferible y no sublicenciable para usar la App en dispositivos Android de tu propiedad o control, únicamente para entretenimiento personal y no comercial. Todo el código, motores de puzles, gráficos, emblema del gato, música, efectos de sonido, marcas ("DuskCat", "DuskCat Studio") y textos pertenecen exclusivamente a DuskCat Studio o a sus licenciantes.</p>
+
+      <h2>3. Moneda virtual y artículos virtuales</h2>
+      <ul>
+        <li><strong>Sin valor monetario real:</strong> Las monedas, pistas, deshacer, comodines, temas, aspectos, trofeos y puntos de liga ("Artículos Virtuales") son una licencia limitada dentro de la App, <strong>carecen de valor en dinero real</strong> y no pueden canjearse, venderse, intercambiarse ni transferirse por dinero o bienes reales.</li>
+        <li><strong>Equilibrio del juego:</strong> Podemos ajustar precios, recompensas, funciones o eventos, o discontinuar Artículos Virtuales en cualquier momento para mantener un juego equilibrado, sin responsabilidad alguna en la máxima medida permitida por la ley.</li>
+      </ul>
+
+      <h2>4. Compras integradas, entrega digital y reembolsos</h2>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Todas las compras (no consumibles: <em>DuskCat Pro</em>, <em>DuskCat Pro Oferta</em>, <em>Quitar anuncios</em>; consumibles: <em>Paquetes de monedas</em>, <em>Paquete inicial</em>) se procesan exclusivamente mediante <strong>Google Play</strong> bajo sus condiciones. Los precios se muestran en tu moneda local e incluyen los impuestos aplicables según tu región.</li>
+        <li><strong>Entrega inmediata y desistimiento:</strong> El contenido digital y los consumibles se entregan al instante tras confirmar el pago. Al completar la compra, aceptas la ejecución inmediata y reconoces que, en la máxima medida permitida por la ley (incluido el art. 16(m) de la Directiva 2011/83/UE), pierdes el derecho legal de desistimiento una vez iniciada la entrega digital.</li>
+        <li><strong>Reembolsos y contracargos:</strong> Las solicitudes de reembolso las gestiona exclusivamente Google Play según su Política de Reembolsos. Si se revierte o reembolsa un pago, podemos retirar los Artículos Virtuales o ventajas correspondientes.</li>
+        <li><strong>Restaurar compras:</strong> Los artículos permanentes (<em>DuskCat Pro</em>, <em>Quitar anuncios</em>) pueden restaurarse con la misma cuenta de Google en <strong>Ajustes &rarr; Restaurar compras</strong>. Los consumibles no se restauran tras consumirse o borrarse los datos del dispositivo.</li>
+      </ul>
+
+      <h2>5. Prueba gratuita de 24 h de Pro y promociones</h2>
+      <p>La prueba opcional de 24 horas de <em>DuskCat Pro</em> (desbloqueada viendo un anuncio con recompensa) es <strong>gratuita</strong> una vez por instalación, finaliza automáticamente tras 24 horas y <strong>nunca se renueva ni realiza cargos</strong>. Las ofertas temporales pueden modificarse o finalizar en cualquier momento.</p>
+
+      <h2>6. Sin apuestas — solo entretenimiento</h2>
+      <p>Todos los juegos, cofres, regalos diarios y ligas sin conexión son únicamente para entretenimiento. Las ligas son simuladas localmente. No existen apuestas con dinero real ni premios canjeables en efectivo.</p>
+
+      <h2>7. Datos locales, códigos de respaldo y exención por pérdida de datos</h2>
+      <p>Tu progreso, monedas y aspectos se guardan <strong>localmente en tu dispositivo</strong> (y opcionalmente en Google Play Games si se habilita en el futuro). Desinstalar la App, borrar sus datos o perder el dispositivo o el código de respaldo eliminará permanentemente el progreso y las monedas consumibles sin gastar. <strong>DuskCat Studio no se hace responsable de ninguna pérdida de progreso o artículos consumibles.</strong> Usa <strong>Ajustes &rarr; Copia y móvil nuevo</strong> para respaldar tu progreso.</p>
+
+      <h2>8. Uso justo y medidas antitrampas</h2>
+      <p>Está prohibido aplicar ingeniería inversa, descompilar, modificar la App, usar herramientas de facturación falsa o trampas, o alterar el reloj del dispositivo para explotar recompensas diarias u ofertas. La App verifica criptográficamente los recibos de Google Play y la integridad del reloj; los recibos manipulados serán rechazados sin compensación.</p>
+
+      <h2>9. Publicidad de terceros y enlaces externos</h2>
+      <p>La versión gratuita muestra anuncios de <strong>Google AdMob</strong>. La disponibilidad de anuncios con recompensa depende de la conexión y de la red publicitaria. No controlamos ni garantizamos sitios o productos de terceros anunciados.</p>
+
+      <h2>10. Aviso de salud y fotosensibilidad</h2>
+      <p>Un pequeño porcentaje de personas puede sufrir fatiga visual o crisis fotosensibles ante animaciones en pantalla. Haz pausas regulares y deja de jugar de inmediato y consulta a un médico si notas mareos o molestias visuales.</p>
+
+      <h2>11. Actualizaciones y discontinuación</h2>
+      <p>Podemos actualizar, modificar o discontinuar funciones o la App en cualquier momento. No garantizamos compatibilidad indefinida con futuros sistemas operativos o dispositivos.</p>
+
+      <h2>12. Exclusión de garantías</h2>
+      <p>EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, LA APP SE PROPORCIONA <strong>"TAL CUAL"</strong> Y <strong>"SEGÚN DISPONIBILIDAD"</strong>, SIN GARANTÍAS EXPRESAS NI IMPLÍCITAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO O FUNCIONAMIENTO ININTERRUMPIDO O LIBRE DE ERRORES.</p>
+
+      <h2>13. Limitación de responsabilidad</h2>
+      <p>EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, DUSKCAT STUDIO NO SERÁ RESPONSABLE POR DAÑOS INDIRECTOS, INCIDENTALES, ESPECIALES, CONSECUENTES O PUNITIVOS, NI POR PÉRDIDA DE DATOS, PROGRESO O BENEFICIOS. NUESTRA RESPONSABILIDAD TOTAL AGREGADA NO SUPERARÁ EL <strong>IMPORTE QUE HAYAS PAGADO REALMENTE POR COMPRAS EN LA APP DURANTE LOS 12 MESES ANTERIORES A LA RECLAMACIÓN</strong> (O <strong>10 USD</strong> SI NO HAS REALIZADO COMPRAS). Nada limita responsabilidades que no puedan excluirse por ley imperativa.</p>
+
+      <h2>14. Indemnización, terminación y divisibilidad</h2>
+      <p>En la medida permitida por la ley, aceptas indemnizar a DuskCat Studio frente a reclamaciones derivadas de tu incumplimiento de estos Términos o uso ilícito de la App. Tu licencia finaliza si incumples estos Términos. Si alguna cláusula resulta inválida, el resto permanecerá vigente.</p>
+
+      <h2>15. Cambios, ley aplicable, idioma prevalente y contacto</h2>
+      <p>Podemos actualizar estos Términos publicando una nueva fecha en esta página; el uso continuado implica aceptación. Se rigen por las leyes de la <strong>República de Turquía</strong>, sin perjuicio de los derechos imperativos de protección al consumidor de tu país de residencia. Antes de iniciar acciones legales, acepta escribirnos a <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> para intentar una solución amistosa en 30 días. En caso de discrepancia entre traducciones, prevalecerá la <strong>versión en inglés</strong> en la medida permitida por la ley local.</p>
+      <p><strong>Contacto:</strong> DuskCat Studio · <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> (Turquía).</p>
+    </section>
+
+    <section class="lang-section" data-lang="de" hidden>
+      <h1>DuskCat — Nutzungsbedingungen</h1>
+      <div class="meta">Stand / Zuletzt aktualisiert: 3. Dezember 2026 · Anbieter: <strong>DuskCat Studio</strong> (Türkei) · App: <em>DuskCat: Denkspiele</em> (<code>com.duskcat.puzzles</code>)</div>
+
+      <div class="callout">
+        <strong>Bitte lies diese Nutzungsbedingungen sorgfältig durch, bevor du DuskCat herunterlädst oder nutzt.</strong> Mit der Installation oder Nutzung von DuskCat („die App“) erklärst du dich mit diesen Bedingungen und unserer <a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=de">Datenschutzerklärung</a> einverstanden. Wenn du nicht einverstanden bist, installiere oder nutze die App nicht.
+      </div>
+
+      <h2>1. Anbieter &amp; Mindestalter (13+)</h2>
+      <p>Die App wird von <strong>DuskCat Studio</strong> („wir“) mit Sitz in der Türkei veröffentlicht. Diese Vereinbarung gilt ausschließlich zwischen dir und DuskCat Studio, nicht mit Google LLC (Google ist lediglich Zahlungsabwickler über Google Play Billing).</p>
+      <p>Die App richtet sich an Nutzer ab <strong>13 Jahren</strong> (bzw. <strong>16 Jahren</strong>, sofern im EWR/Vereinigten Königreich ein höheres Einwilligungsalter ohne Zustimmung der Erziehungsberechtigten gilt). Minderjährige bestätigen, dass Erziehungsberechtigte zugestimmt und etwaige Käufe genehmigt haben.</p>
+
+      <h2>2. Eingeschränkte Lizenz &amp; Urheberrecht</h2>
+      <p>Du erhältst eine persönliche, widerrufliche, nicht ausschließliche, nicht übertragbare Lizenz zur privaten, nicht-kommerziellen Nutzung der App auf eigenen Android-Geräten. Alle Rechte an Code, Rätsel-Engines, Grafiken, Katzen-Logo, Musik, Soundeffekten, Marken („DuskCat“, „DuskCat Studio“) und Texten liegen ausschließlich bei DuskCat Studio oder seinen Lizenzgebern.</p>
+
+      <h2>3. Virtuelle Währung &amp; Virtuelle Gegenstände</h2>
+      <ul>
+        <li><strong>Kein realer Geldwert:</strong> Münzen, Tipps, Rückgängig-Züge, Joker, Booster, Themes, Designs, Pokale und Ligapunkte („Virtuelle Gegenstände“) sind eine begrenzte Nutzungslizenz innerhalb der App. Sie haben <strong>keinen realen Geldwert</strong> und können nicht gegen Geld eingetauscht, verkauft oder übertragen werden.</li>
+        <li><strong>Spielbalance:</strong> Wir behalten uns das Recht vor, Virtuelle Gegenstände, Preise, Belohnungen, Modi oder Events jederzeit anzupassen oder einzustellen, soweit gesetzlich zulässig.</li>
+      </ul>
+
+      <h2>4. In-App-Käufe, Widerrufsrecht &amp; Erstattungen</h2>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Alle Käufe (einmalige dauerhafte Freischaltungen: <em>DuskCat Pro</em>, <em>DuskCat Pro Angebot</em>, <em>Werbung entfernen</em>; Verbrauchsgüter: <em>Münzpakete</em>, <em>Starterpaket</em>) werden ausschließlich über <strong>Google Play</strong> abgewickelt. Preise werden lokal inkl. anfallender Steuern angezeigt.</li>
+        <li><strong>Sofortige Bereitstellung &amp; Erlöschen des Widerrufsrechts:</strong> Digitale Inhalte und Verbrauchsgüter werden sofort nach Zahlung bereitgestellt. Mit Abschluss des Kaufs stimmst du der sofortigen Ausführung ausdrücklich zu und bestätigst gemäß Art. 16(m) der EU-Richtlinie 2011/83/EU (§ 356 Abs. 5 BGB), dass dein gesetzliches Widerrufsrecht mit Beginn der digitalen Lieferung erlischt, soweit gesetzlich zulässig.</li>
+        <li><strong>Erstattungen &amp; Rückbuchungen:</strong> Erstattungsanfragen erfolgen ausschließlich über Google Play. Bei einer Erstattung oder Rückbuchung dürfen wir die zugehörigen Virtuellen Gegenstände oder Pro-Vorteile wieder entziehen.</li>
+        <li><strong>Wiederherstellung:</strong> Dauerhafte Käufe (<em>DuskCat Pro</em>, <em>Werbung entfernen</em>) lassen sich mit demselben Google-Konto unter <strong>Einstellungen &rarr; Käufe wiederherstellen</strong> abrufen. Verbrauchsgüter sind nach Verbrauch oder Datenlöschung nicht wiederherstellbar.</li>
+      </ul>
+
+      <h2>5. Kostenlose 24-Stunden-Pro-Testphase &amp; Aktionen</h2>
+      <p>Die optionale 24-stündige <em>DuskCat Pro</em>-Testphase (per belohnter Werbung) ist einmal pro Installation <strong>kostenlos</strong>, endet automatisch nach 24 Stunden und <strong>verlängert sich nicht automatisch und verursacht keinerlei Kosten</strong>.</p>
+
+      <h2>6. Kein Glücksspiel</h2>
+      <p>Alle Spiele, Truhen, Tagesgeschenke und Offline-Ligen dienen ausschließlich der Unterhaltung. Offline-Ligen werden lokal simuliert; es gibt kein Echtgeld-Glücksspiel und keine Geldgewinne.</p>
+
+      <h2>7. Lokale Speicherung, Sicherungscodes &amp; Datenverlust</h2>
+      <p>Dein Fortschritt, Münzen und Designs werden <strong>lokal auf deinem Gerät</strong> gespeichert (und ggf. über Google Play Games, sofern zukünftig aktiviert). Das Deinstallieren der App, Löschen der App-Daten oder ein Geräteverlust löscht lokale Daten und ungenutzte Verbrauchsmünzen dauerhaft. <strong>DuskCat Studio haftet nicht für Daten-, Fortschritts- oder Münzverluste.</strong> Nutze <strong>Einstellungen &rarr; Sicherung &amp; neues Handy</strong> für Backups.</p>
+
+      <h2>8. Fair Play &amp; Verbotene Nutzung</h2>
+      <p>Reverse Engineering, Dekompilierung, Modifikation, Cheats, Fake-Billing-Tools oder Manipulationen der Systemuhr zur Ausnutzung täglicher Belohnungen sind untersagt. Die App prüft Google-Play-Belege kryptografisch und erkennt Zeitmanipulationen; manipulierte Käufe werden ohne Ersatz abgelehnt.</p>
+
+      <h2>9. Werbung Dritter &amp; Externe Links</h2>
+      <p>Die kostenlose Version enthält Werbung über <strong>Google AdMob</strong>. Die Verfügbarkeit belohnter Werbung hängt von der Internetverbindung und dem Werbenetzwerk ab. Wir übernehmen keine Verantwortung für Inhalte oder Angebote externer Werbetreibender.</p>
+
+      <h2>10. Gesundheitshinweis (Photosensitivität)</h2>
+      <p>In sehr seltenen Fällen können Bildschirmanimationen Augenbelastung oder photosensible Anfälle auslösen. Mache regelmäßig Pausen und beende das Spiel bei Schwindel oder Sehstörungen sofort und konsultiere einen Arzt.</p>
+
+      <h2>11. Updates, Gewährleistung &amp; Haftungsbeschränkung</h2>
+      <p>Wir dürfen Funktionen jederzeit aktualisieren oder einstellen. Die App wird, soweit gesetzlich zulässig, <strong>„wie besehen“ („as is“)</strong> ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt.</p>
+      <p>Soweit gesetzlich zulässig, haftet DuskCat Studio nicht für mittelbare Schäden, Folgeschäden, entgangenen Gewinn oder Datenverlust. Unsere Gesamthaftung ist auf den Betrag begrenzt, den du in den <strong>12 Monaten vor dem Anspruch tatsächlich für In-App-Käufe in der App bezahlt hast</strong> (oder <strong>10 USD</strong> bei kostenfreier Nutzung). <strong>Zwingende gesetzliche Haftung</strong> — insbesondere bei Vorsatz, grober Fahrlässigkeit, Arglist sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit oder nach dem Produkthaftungsgesetz — bleibt unberührt.</p>
+
+      <h2>12. Freistellung, Kündigung &amp; Salvatorische Klausel</h2>
+      <p>Bei Verstößen gegen diese Bedingungen erlischt deine Nutzungslizenz. Soweit gesetzlich zulässig, stellst du DuskCat Studio von Ansprüchen Dritter frei, die aus deiner rechtswidrigen Nutzung entstehen. Die Unwirksamkeit einzelner Bestimmungen berührt nicht die Wirksamkeit der übrigen.</p>
+
+      <h2>13. Änderungen, Recht, Maßgebliche Sprache &amp; Kontakt</h2>
+      <p>Aktualisierungen werden mit neuem Datum auf dieser Seite veröffentlicht. Es gilt das Recht der <strong>Republik Türkei</strong>, <strong>unbeschadet zwingender Verbraucherschutzvorschriften</strong> deines Wohnsitzstaates (z. B. EU/Deutschland). Bitte kontaktiere uns vor gerichtlichen Schritten unter <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> zur gütlichen Klärung innerhalb von 30 Tagen. Bei Auslegungsunterschieden zwischen Sprachfassungen ist, soweit gesetzlich zulässig, die <strong>englische Fassung</strong> maßgeblich.</p>
+      <p><strong>Kontakt:</strong> DuskCat Studio · <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> (Türkei).</p>
+    </section>
+
+    <section class="lang-section" data-lang="pt" hidden>
+      <h1>DuskCat — Termos de Uso</h1>
+      <div class="meta">Vigência e última atualização: 3 de dezembro de 2026 · Publicado por: <strong>DuskCat Studio</strong> (Turquia) · App: <em>DuskCat: Jogos de Lógica</em> (<code>com.duskcat.puzzles</code>)</div>
+
+      <div class="callout">
+        <strong>Leia estes Termos com atenção antes de baixar ou usar o DuskCat.</strong> Ao instalar ou jogar o DuskCat ("o App"), você concorda com estes Termos de Uso e com nossa <a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=pt">Política de Privacidade</a>. Se não concordar, não instale nem utilize o App.
+      </div>
+
+      <h2>1. Publicador e idade mínima (13+)</h2>
+      <p>O App é publicado pela <strong>DuskCat Studio</strong> ("nós"), sediada na Turquia. Estes Termos são firmados exclusivamente entre você e a DuskCat Studio, e não com o Google LLC (o Google apenas processa pagamentos via Google Play Billing).</p>
+      <p>O App destina-se a usuários com <strong>13 anos ou mais</strong> (ou <strong>16 anos</strong> quando exigido por lei local sem consentimento parental). Se você for menor de 18 anos, declara que seus pais ou responsáveis legais revisaram estes Termos e autorizaram eventuais compras.</p>
+
+      <h2>2. Licença limitada e propriedade intelectual</h2>
+      <p>Concedemos a você uma licença pessoal, revogável, não exclusiva, intransferível e não sublicenciável para usar o App em dispositivos Android de sua propriedade ou controle, exclusivamente para entretenimento pessoal e não comercial. Todo o código, mecânicas, artes, emblema do gato, músicas, efeitos sonoros, marcas ("DuskCat", "DuskCat Studio") e textos pertencem exclusivamente à DuskCat Studio ou aos seus licenciadores.</p>
+
+      <h2>3. Moeda virtual e itens virtuais</h2>
+      <ul>
+        <li><strong>Sem valor monetário real:</strong> Moedas, dicas, desfazer, curingas, temas, visuais, troféus e pontos de liga ("Itens Virtuais") constituem uma licença limitada dentro do App, <strong>não possuem valor financeiro real</strong> e não podem ser trocados por dinheiro, vendidos ou transferidos.</li>
+        <li><strong>Balanceamento do jogo:</strong> Podemos ajustar preços, recompensas, modos ou eventos, ou descontinuar Itens Virtuais a qualquer momento para manter o equilíbrio do jogo, na extensão máxima permitida por lei.</li>
+      </ul>
+
+      <h2>4. Compras no app, entrega digital e reembolsos</h2>
+      <ul>
+        <li><strong>Google Play Billing:</strong> Todas as compras (não consumíveis: <em>DuskCat Pro</em>, <em>DuskCat Pro Oferta</em>, <em>Remover anúncios</em>; consumíveis: <em>Pacotes de moedas</em>, <em>Pacote inicial</em>) são processadas exclusivamente pelo <strong>Google Play</strong> sob seus Termos de Serviço.</li>
+        <li><strong>Entrega imediata e reembolsos:</strong> Itens digitais são entregues imediatamente após a confirmação do pagamento. Pedidos de reembolso são tratados exclusivamente pelo Google Play conforme sua Política de Reembolso e a legislação aplicável de defesa do consumidor (como o CDC no Brasil, quando aplicável). Em caso de reembolso ou estorno, reservamo-nos o direito de revogar os Itens Virtuais ou benefícios Pro correspondentes.</li>
+        <li><strong>Restaurar compras:</strong> Itens permanentes (<em>DuskCat Pro</em>, <em>Remover anúncios</em>) podem ser restaurados com a mesma conta Google em <strong>Configurações &rarr; Restaurar compras</strong>. Itens consumíveis não podem ser restaurados após o uso ou apagamento dos dados do aparelho.</li>
+      </ul>
+
+      <h2>5. Teste grátis de 24 h do Pro e ofertas</h2>
+      <p>O teste opcional de 24 horas do <em>DuskCat Pro</em> (liberado ao assistir a um anúncio premiado) é <strong>gratuito</strong> uma vez por instalação, termina automaticamente após 24 horas e <strong>nunca renova nem gera cobranças</strong>.</p>
+
+      <h2>6. Sem jogos de azar — apenas entretenimento</h2>
+      <p>Todos os quebra-cabeças, baús, presentes diários e ligas offline são puramente recreativos. As ligas offline são simuladas localmente; não há apostas com dinheiro real nem prêmios em dinheiro.</p>
+
+      <h2>7. Dados locais, códigos de backup e perda de dados</h2>
+      <p>Seu progresso, moedas e visuais ficam salvos <strong>localmente no seu aparelho</strong> (e opcionalmente via Google Play Games se habilitado futuramente). Desinstalar o App, limpar os dados ou perder o aparelho ou código de backup apagará permanentemente o progresso e moedas consumíveis não utilizadas. <strong>A DuskCat Studio não se responsabiliza por perda de progresso ou itens consumíveis.</strong> Use <strong>Configurações &rarr; Backup e celular novo</strong>.</p>
+
+      <h2>8. Jogo justo e conduta proibida</h2>
+      <p>É proibido realizar engenharia reversa, descompilar, modificar o App, usar fraudes de faturamento ou alterar o relógio do aparelho para explorar recompensas diárias. O App verifica recibos criptograficamente e bloqueia manipulações sem compensação.</p>
+
+      <h2>9. Publicidade de terceiros e saúde</h2>
+      <p>A versão gratuita exibe anúncios do <strong>Google AdMob</strong>. Não controlamos nem garantimos sites ou produtos de anunciantes. A disponibilidade de anúncios premiados depende da conexão e da rede publicitária. Faça pausas regulares durante o jogo; caso sinta tontura, cansaço visual ou desconforto com animações na tela, pare imediatamente e consulte um médico.</p>
+
+      <h2>10. Isenção de garantias e limitação de responsabilidade</h2>
+      <p>NA EXTENSÃO MÁXIMA PERMITIDA POR LEI, O APP É FORNECIDO <strong>"NO ESTADO EM QUE SE ENCONTRA"</strong>, SEM GARANTIAS EXPRESSAS OU IMPLÍCITAS. A DUSKCAT STUDIO NÃO SE RESPONSABILIZA POR DANOS INDIRETOS, INCIDENTAIS, CONSEQUENCIAIS OU PERDA DE DADOS OU LUCROS. NOSSA RESPONSABILIDADE TOTAL AGREGADA LIMITA-SE AO <strong>VALOR EFETIVAMENTE PAGO POR VOCÊ EM COMPRAS NO APP NOS 12 MESES ANTERIORES À RECLAMAÇÃO</strong> (OU <strong>USD $10</strong> SE NÃO HOUVER COMPRAS), SEM PREJUÍZO DAS RESPONSABILIDADES IRRENUNCIÁVEIS PREVISTAS EM LEI.</p>
+
+      <h2>11. Indenização, rescisão, lei aplicável e idioma prevalente</h2>
+      <p>Na medida permitida por lei, você concorda em indenizar a DuskCat Studio por reclamações decorrentes do uso indevido do App ou violação destes Termos. Estes Termos são regidos pelas leis da <strong>República da Turquia</strong>, <strong>sem prejuízo dos direitos obrigatórios do consumidor</strong> do seu país de residência (incluindo o Código de Defesa do Consumidor no Brasil). Antes de medidas judiciais, entre em contato em <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> para solução amigável em até 30 dias. Em caso de divergência entre traduções, prevalecerá a <strong>versão em inglês</strong> na medida permitida pela lei local.</p>
+      <p><strong>Contato:</strong> DuskCat Studio · <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a> (Turquia).</p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 DuskCat Studio · Package: <code>com.duskcat.puzzles</code></span>
+      <span>Contact: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a></span>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      var supported = ['en', 'tr', 'es', 'de', 'pt'];
+      var navLabels = {
+        en: { home: 'DuskCat Studio', privacy: 'Privacy Policy', terms: 'Terms of Use', aria: 'Language' },
+        tr: { home: 'DuskCat Studio', privacy: 'Gizlilik Politikası', terms: 'Kullanım Koşulları', aria: 'Dil' },
+        es: { home: 'DuskCat Studio', privacy: 'Política de Privacidad', terms: 'Términos de Uso', aria: 'Idioma' },
+        de: { home: 'DuskCat Studio', privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', aria: 'Sprache' },
+        pt: { home: 'DuskCat Studio', privacy: 'Política de Privacidade', terms: 'Termos de Uso', aria: 'Idioma' }
+      };
+
+      function normalize(code) {
+        if (!code) return null;
+        var base = String(code).trim().toLowerCase().split(/[-_]/)[0];
+        return supported.indexOf(base) !== -1 ? base : null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = normalize(params.get('lang'));
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+        var langs = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || 'en'];
+        for (var i = 0; i < langs.length; i++) {
+          var match = normalize(langs[i]);
+          if (match) return match;
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, updateUrl) {
+        if (supported.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+
+        var sections = document.querySelectorAll('.lang-section');
+        for (var i = 0; i < sections.length; i++) {
+          var isMatch = sections[i].getAttribute('data-lang') === lang;
+          sections[i].classList.toggle('active', isMatch);
+          sections[i].hidden = !isMatch;
+        }
+
+        var titleEl = document.querySelector('.lang-section[data-lang="' + lang + '"] h1');
+        if (titleEl) document.title = titleEl.textContent.trim();
+
+        var labels = navLabels[lang] || navLabels.en;
+        var navLinks = document.querySelectorAll('nav a[data-nav]');
+        for (var j = 0; j < navLinks.length; j++) {
+          var key = navLinks[j].getAttribute('data-nav');
+          if (labels[key]) navLinks[j].textContent = labels[key];
+        }
+        var allLinks = document.querySelectorAll('a[data-href]');
+        for (var k = 0; k < allLinks.length; k++) {
+          var baseHref = allLinks[k].getAttribute('data-href');
+          if (baseHref) allLinks[k].setAttribute('href', baseHref + '?lang=' + lang);
+        }
+
+        var sel = document.getElementById('lang-select');
+        if (sel) {
+          sel.value = lang;
+          sel.setAttribute('aria-label', labels.aria);
+        }
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+          } catch (e) {}
+        }
+      }
+
+      var initial = detectInitialLang();
+      applyLang(initial, false);
+
+      var sel = document.getElementById('lang-select');
+      if (sel) {
+        sel.addEventListener('change', function () {
+          applyLang(sel.value, true);
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>

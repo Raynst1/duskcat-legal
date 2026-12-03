@@ -3,26 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>DuskCat Studio</title>
   <style>
-    :root { --bg:#111319; --card:#181c26; --gold:#e6b85c; --text:#f2ede4; --muted:#a8a298; --border:rgba(230,184,92,0.28); }
-    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; padding:24px; }
-    main { max-width:460px; width:100%; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:32px 26px; text-align:center; }
-    h1 { color:var(--gold); margin:0 0 8px; font-size:28px; }
-    p { color:var(--muted); margin:0 0 24px; font-size:15px; }
-    a.btn { display:block; padding:13px 18px; margin-bottom:12px; border-radius:14px; text-decoration:none; font-weight:700; color:var(--text); background:rgba(230,184,92,0.12); border:1px solid var(--border); }
-    a.btn:hover { background:rgba(230,184,92,0.22); }
-    .mail { font-size:13.5px; color:var(--muted); margin-top:16px; }
-    .mail a { color:var(--gold); text-decoration:none; }
+    :root {
+      --bg: #0f1117;
+      --bg-glow: radial-gradient(circle at top center, rgba(230,184,92,0.10), transparent 55%);
+      --card: #171b24;
+      --surface: #1e2330;
+      --gold: #e6b85c;
+      --gold-soft: rgba(230,184,92,0.14);
+      --text: #f3eee5;
+      --body: #d9d3c7;
+      --muted: #9e988d;
+      --border: rgba(230,184,92,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: var(--bg-glow);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+      padding: 24px 14px 64px;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 26px 34px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .lang-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .lang-box select {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      padding-right: 4px;
+    }
+    .lang-box select option {
+      background: #171b24;
+      color: #f3eee5;
+    }
+    h1 {
+      color: var(--gold);
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4vw, 28px);
+      letter-spacing: -0.3px;
+    }
+    h2 {
+      color: var(--gold);
+      margin: 26px 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.1px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin: 16px 0 22px;
+      font-size: 14px;
+      color: var(--body);
+    }
+    p, li {
+      color: var(--body);
+      font-size: 15px;
+      margin-top: 0;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+    a { color: var(--gold); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+    }
+    th {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(230,184,92,0.07);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (max-width: 540px) {
+      main { padding: 18px 16px 26px; border-radius: 16px; }
+      table, thead, tbody, th, td, tr { font-size: 13px; }
+    }
   </style>
+  <noscript><style>.lang-section { display: block !important; margin-bottom: 42px; padding-bottom: 24px; border-bottom: 1px solid rgba(230,184,92,0.22); }</style></noscript>
 </head>
 <body>
   <main>
-    <h1>DuskCat Studio</h1>
-    <p>DuskCat: Brain Puzzles — 9 handcrafted offline brain &amp; logic games.</p>
-    <a class="btn" href="privacy.html">Privacy Policy / Gizlilik Politikası</a>
-    <a class="btn" href="terms.html">Terms of Use / Kullanım Koşulları</a>
-    <div class="mail">Support: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a></div>
+    <div class="topbar">
+      <nav aria-label="Primary">
+        <a data-nav="home" data-href="index.html" href="index.html" class="active">DuskCat Studio</a>
+        <a data-nav="privacy" data-href="privacy.html" href="privacy.html">Privacy Policy</a>
+        <a data-nav="terms" data-href="terms.html" href="terms.html">Terms of Use</a>
+      </nav>
+      <label class="lang-box">
+        <span aria-hidden="true">&#127760;</span>
+        <select id="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+        </select>
+      </label>
+    </div>
+
+
+    <section class="lang-section active" data-lang="en">
+      <h1>DuskCat Studio</h1>
+      <div class="meta">Official Legal &amp; Support Hub · <em>DuskCat: Brain Puzzles</em> (<code>com.duskcat.puzzles</code>)</div>
+      <p><strong>DuskCat: Brain Puzzles</strong> brings 9 handcrafted offline brain &amp; logic puzzle games together in one calm, tactile dark-studio collection.</p>
+      <div class="callout">
+        <p style="margin:0 0 10px;"><strong>Legal Documents:</strong></p>
+        <ul style="margin:0;">
+          <li><a data-nav="privacy" data-href="privacy.html" href="privacy.html">Privacy Policy</a> — How local storage, Google AdMob, Google Play Billing, and your privacy rights work.</li>
+          <li><a data-nav="terms" data-href="terms.html" href="terms.html">Terms of Use</a> — License, virtual items, purchases, refunds, fair play, and legal notices.</li>
+        </ul>
+      </div>
+      <p>Need help with a purchase, backup code, or privacy request? Email us anytime at <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a>.</p>
+    </section>
+
+    <section class="lang-section" data-lang="tr" hidden>
+      <h1>DuskCat Studio</h1>
+      <div class="meta">Resmi Hukuki Belgeler ve Destek Merkezi · <em>DuskCat: Zeka Oyunları</em> (<code>com.duskcat.puzzles</code>)</div>
+      <p><strong>DuskCat: Zeka Oyunları</strong>, özenle tasarlanmış 9 çevrimdışı bulmaca ve mantık oyununu tek bir koyu stüdyo koleksiyonunda buluşturur.</p>
+      <div class="callout">
+        <p style="margin:0 0 10px;"><strong>Yasal Belgeler:</strong></p>
+        <ul style="margin:0;">
+          <li><a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=tr">Gizlilik Politikası</a> — Yerel depolama, Google AdMob, Google Play Faturalandırma, KVKK ve GDPR haklarınız.</li>
+          <li><a data-nav="terms" data-href="terms.html" href="terms.html?lang=tr">Kullanım Koşulları</a> — Lisans, sanal öğeler, satın almalar, iadeler, adil kullanım ve yasal bildirimler.</li>
+        </ul>
+      </div>
+      <p>Satın alma, yedek kodu veya gizlilik talepleriniz için dilediğiniz zaman yazabilirsiniz: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a>.</p>
+    </section>
+
+    <section class="lang-section" data-lang="es" hidden>
+      <h1>DuskCat Studio</h1>
+      <div class="meta">Centro Legal y de Soporte Oficial · <em>DuskCat: Juegos de Lógica</em> (<code>com.duskcat.puzzles</code>)</div>
+      <p><strong>DuskCat: Juegos de Lógica</strong> reúne 9 puzles y juegos mentales sin conexión en una sola colección cuidada.</p>
+      <div class="callout">
+        <p style="margin:0 0 10px;"><strong>Documentos legales:</strong></p>
+        <ul style="margin:0;">
+          <li><a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=es">Política de Privacidad</a> — Almacenamiento local, Google AdMob, Google Play Billing y tus derechos.</li>
+          <li><a data-nav="terms" data-href="terms.html" href="terms.html?lang=es">Términos de Uso</a> — Licencia, artículos virtuales, compras, reembolsos y avisos legales.</li>
+        </ul>
+      </div>
+      <p>¿Necesitas ayuda? Escríbenos a <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a>.</p>
+    </section>
+
+    <section class="lang-section" data-lang="de" hidden>
+      <h1>DuskCat Studio</h1>
+      <div class="meta">Offizielles Rechts- &amp; Support-Portal · <em>DuskCat: Denkspiele</em> (<code>com.duskcat.puzzles</code>)</div>
+      <p><strong>DuskCat: Denkspiele</strong> vereint 9 liebevoll gestaltete Offline-Rätsel- und Logikspiele in einer App.</p>
+      <div class="callout">
+        <p style="margin:0 0 10px;"><strong>Rechtliche Hinweise:</strong></p>
+        <ul style="margin:0;">
+          <li><a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=de">Datenschutzerklärung</a> — Lokale Speicherung, Google AdMob, Google Play Billing und DSGVO-Rechte.</li>
+          <li><a data-nav="terms" data-href="terms.html" href="terms.html?lang=de">Nutzungsbedingungen</a> — Lizenz, virtuelle Gegenstände, Käufe, Erstattungen und Haftung.</li>
+        </ul>
+      </div>
+      <p>Fragen oder Support? Kontaktiere uns unter <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a>.</p>
+    </section>
+
+    <section class="lang-section" data-lang="pt" hidden>
+      <h1>DuskCat Studio</h1>
+      <div class="meta">Portal Oficial Legal e de Suporte · <em>DuskCat: Jogos de Lógica</em> (<code>com.duskcat.puzzles</code>)</div>
+      <p><strong>DuskCat: Jogos de Lógica</strong> reúne 9 quebra-cabeças offline feitos com cuidado em uma só coleção.</p>
+      <div class="callout">
+        <p style="margin:0 0 10px;"><strong>Documentos legais:</strong></p>
+        <ul style="margin:0;">
+          <li><a data-nav="privacy" data-href="privacy.html" href="privacy.html?lang=pt">Política de Privacidade</a> — Armazenamento local, Google AdMob, Google Play Billing e direitos LGPD/RGPD.</li>
+          <li><a data-nav="terms" data-href="terms.html" href="terms.html?lang=pt">Termos de Uso</a> — Licença, itens virtuais, compras, reembolsos e avisos legais.</li>
+        </ul>
+      </div>
+      <p>Precisa de ajuda? Fale conosco em <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a>.</p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 DuskCat Studio · Package: <code>com.duskcat.puzzles</code></span>
+      <span>Contact: <a href="mailto:sametgunlu@gmail.com">sametgunlu@gmail.com</a></span>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      var supported = ['en', 'tr', 'es', 'de', 'pt'];
+      var navLabels = {
+        en: { home: 'DuskCat Studio', privacy: 'Privacy Policy', terms: 'Terms of Use', aria: 'Language' },
+        tr: { home: 'DuskCat Studio', privacy: 'Gizlilik Politikası', terms: 'Kullanım Koşulları', aria: 'Dil' },
+        es: { home: 'DuskCat Studio', privacy: 'Política de Privacidad', terms: 'Términos de Uso', aria: 'Idioma' },
+        de: { home: 'DuskCat Studio', privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', aria: 'Sprache' },
+        pt: { home: 'DuskCat Studio', privacy: 'Política de Privacidade', terms: 'Termos de Uso', aria: 'Idioma' }
+      };
+
+      function normalize(code) {
+        if (!code) return null;
+        var base = String(code).trim().toLowerCase().split(/[-_]/)[0];
+        return supported.indexOf(base) !== -1 ? base : null;
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = normalize(params.get('lang'));
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+        var langs = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || 'en'];
+        for (var i = 0; i < langs.length; i++) {
+          var match = normalize(langs[i]);
+          if (match) return match;
+        }
+        return 'en';
+      }
+
+      function applyLang(lang, updateUrl) {
+        if (supported.indexOf(lang) === -1) lang = 'en';
+        document.documentElement.lang = lang;
+
+        var sections = document.querySelectorAll('.lang-section');
+        for (var i = 0; i < sections.length; i++) {
+          var isMatch = sections[i].getAttribute('data-lang') === lang;
+          sections[i].classList.toggle('active', isMatch);
+          sections[i].hidden = !isMatch;
+        }
+
+        var titleEl = document.querySelector('.lang-section[data-lang="' + lang + '"] h1');
+        if (titleEl) document.title = titleEl.textContent.trim();
+
+        var labels = navLabels[lang] || navLabels.en;
+        var navLinks = document.querySelectorAll('nav a[data-nav]');
+        for (var j = 0; j < navLinks.length; j++) {
+          var key = navLinks[j].getAttribute('data-nav');
+          if (labels[key]) navLinks[j].textContent = labels[key];
+        }
+        var allLinks = document.querySelectorAll('a[data-href]');
+        for (var k = 0; k < allLinks.length; k++) {
+          var baseHref = allLinks[k].getAttribute('data-href');
+          if (baseHref) allLinks[k].setAttribute('href', baseHref + '?lang=' + lang);
+        }
+
+        var sel = document.getElementById('lang-select');
+        if (sel) {
+          sel.value = lang;
+          sel.setAttribute('aria-label', labels.aria);
+        }
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+          } catch (e) {}
+        }
+      }
+
+      var initial = detectInitialLang();
+      applyLang(initial, false);
+
+      var sel = document.getElementById('lang-select');
+      if (sel) {
+        sel.addEventListener('change', function () {
+          applyLang(sel.value, true);
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
